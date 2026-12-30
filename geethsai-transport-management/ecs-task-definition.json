@@ -1,0 +1,36 @@
+{
+  "family": "geethsai-transport-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::678716369479:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "transport-dashboard",
+      "image": "678716369479.dkr.ecr.ap-south-1.amazonaws.com/geethsairepo:REPLACE_WITH_COMMIT_SHA",
+      "essential": true,
+      "portMappings": [
+        {
+          "name": "transport-dashboard-8080-tcp",
+          "containerPort": 8080,
+          "hostPort": 8080,
+          "protocol": "tcp",
+          "appProtocol": "http"
+        }
+      ],
+      "environment": [
+        { "name": "NODE_ENV", "value": "production" },
+        { "name": "PORT", "value": "8080" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/geethsai-transport",
+          "awslogs-region": "ap-south-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}
